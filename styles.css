@@ -1,0 +1,26 @@
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light dark;--agua:#1f4a4c;--agua2:#0e2a30;--texto:#f3e6cf}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 14px;background:radial-gradient(circle at 50% 40%,var(--agua),var(--agua2) 75%);font-family:"Dancing Script",cursive}
+button{font:inherit;cursor:pointer;background:none;border:0;color:var(--texto)}
+button:focus-visible{outline:2px solid var(--texto);outline-offset:4px;border-radius:12px}
+#flor{width:min(90vw,380px,85vh);font-size:1.5rem;transition:opacity .7s,transform .7s}
+#flor svg{width:100%;overflow:visible}
+.p{transform:rotate(var(--a)) scale(var(--s));transition:transform 1.2s ease}
+.vena{fill:none;stroke:#fff;stroke-width:.7;opacity:.45}
+#flor{transform-origin:50% 20%}
+#flor:hover .p{transform:rotate(calc(var(--a)*1.08)) scale(var(--s))}
+#flor.abre{transform:scale(2.6);transition:transform 1.8s ease-in}
+#flor.abre .p{transform:rotate(calc(var(--a)*1.35)) scale(var(--s))}
+#luz{position:fixed;inset:0;background:#fff;pointer-events:none;clip-path:circle(0 at var(--x,50%) var(--y,40%));transition:clip-path .9s ease-in,opacity 1.4s ease}
+#luz.llena{clip-path:circle(150% at var(--x,50%) var(--y,40%))}
+#luz.fuera{opacity:0}
+#hoja{width:min(100%,560px);padding:48px clamp(24px,8vw,60px);color:#43291a;font-size:1.35rem;line-height:1.75;border-radius:4px 10px 6px 12px;
+background:radial-gradient(ellipse at center,#f6e8c4 55%,#e2c791 85%,#b98f57);box-shadow:0 18px 45px #0008,inset 0 0 50px #8a5a2a66;animation:abrir .9s ease both}
+#hoja[hidden]{display:none}
+h1{font:400 3.4rem/1 Italianno,cursive;margin:0 0 20px}
+p{margin:0 0 18px}
+.firma{text-align:right;font:2.6rem/1.1 Italianno,cursive}
+#cerrar{display:block;margin:28px auto 0;color:#7a2f45;text-decoration:underline}
+@keyframes abrir{from{opacity:0;transform:scaleY(.15) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{overflow-x:hidden}
